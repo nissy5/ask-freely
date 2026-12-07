@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASK FREELY · Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap admin-wrap">
+    <section class="card admin-card">
+      <p class="eyebrow">PRIVATE ADMIN AREA</p>
+      <h1>Ask Freely</h1>
+      <div id="login-panel">
+        <p class="intro">Sign in to view submitted questions.</p>
+        <form id="login-form">
+          <label for="password">Shared admin password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Sign in</button>
+          <p id="login-message" role="status"></p>
+        </form>
+      </div>
+      <div id="questions-panel" hidden>
+        <div class="admin-top">
+          <p class="intro">Submitted questions</p>
+          <button class="secondary" id="refresh" type="button">Refresh</button>
+        </div>
+        <div id="questions"></div>
+        <button class="secondary logout" id="logout" type="button">Sign out</button>
+      </div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f8">
+  <title>ASK FREELY</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="heart">♡</div>
+      <p class="eyebrow">A SAFE SPACE TO SHARE</p>
+      <h1>Ask Freely</h1>
+      <p class="intro">Your thoughts matter. Share your question freely and anonymously.</p>
+      <form id="question-form">
+        <label for="question">Your question</label>
+        <textarea id="question" name="question" maxlength="1000" required placeholder="Type your question here..." rows="5"></textarea>
+        <div class="count"><span id="count">0</span>/1000</div>
+        <button type="submit" id="submit">Submit question</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="privacy">No name. No email. No account. Just your question. ♡</p>
+    </section>
+    <footer>ASK FREELY · Share with kindness</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
