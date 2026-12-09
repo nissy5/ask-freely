@@ -77,15 +77,23 @@ app.post("/api/admin/logout", (req, res) => {
   res.setHeader("Set-Cookie", "af_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0");
   res.json({ ok: true });
 });
-app.get("/api/admin/questions", adminOnly, async (_req, res) => {
-  const { data, error } = await supabase.from("questions").select("id,question").order("id", { ascending: false });
-  if (error) return res.status(500).json({ error: "Could not load questions." });
-  res.json({ questions: data || [] });
-});
 app.delete("/api/admin/questions/:id", adminOnly, async (req, res) => {
-  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: "Invalid question." });
-  const { error } = await supabase.from("questions").delete().eq("id", Number(req.params.id));
-  if (error) return res.status(500).json({ error: "Could not delete question." });
+  const id = req.params.id;
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return res.status(400).json({ error: "Invalid question ID." });
+  }
+
+  const { error } = await supabase
+    .from("questions")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error("Delete error:", error);
+    return res.status(500).json({ error: "Could not delete question." });
+  }
+
   res.json({ ok: true });
 });
 
