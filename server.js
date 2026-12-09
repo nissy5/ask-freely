@@ -177,7 +177,7 @@ app.get("/api/admin/questions", adminOnly, async (req, res) => {
   const { data, error } = await supabase
     .from("questions")
     .select("id, question")
-    .order("id", { ascending: true });
+    .order("created_at", { ascending: true });
 
   if (error) {
     console.error("Load questions error:", error.message);
