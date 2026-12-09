@@ -8,9 +8,9 @@ async function loadQuestions(){
     if(!r.ok)throw new Error(data.error||"Please sign in again.");
     questionsBox.replaceChildren();
     if(!data.questions.length){questionsBox.innerHTML='<p class="empty">No questions yet.</p>';return;}
-    for(const item of data.questions){
+    data.questions.forEach((item, index) => {
       const card=document.createElement("article");card.className="question";
-      const p=document.createElement("p");p.textContent=item.question;
+      const p=document.createElement("p");p.textContent=`${index + 1}. ${item.question}`;
       const del=document.createElement("button");del.className="delete";del.textContent="Delete";
       del.addEventListener("click",async()=>{
         if(!confirm("Delete this question?"))return;
@@ -18,7 +18,7 @@ async function loadQuestions(){
         if(response.ok)loadQuestions();else alert("Could not delete this question.");
       });
       card.append(p,del);questionsBox.append(card);
-    }
+    });
   }catch(err){questionsBox.innerHTML=`<p class="empty">${err.message}</p>`;loginPanel.hidden=false;questionsPanel.hidden=true;}
 }
 loginForm.addEventListener("submit",async e=>{
